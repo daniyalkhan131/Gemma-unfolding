@@ -1,0 +1,20 @@
+# Every default prompt the library uses. Tune wording here, not in code.
+# Strings containing {placeholders} are .format()-ed by the calling modality.
+
+text:
+  system: "You are a helpful, concise assistant. Answer directly."
+
+image:
+  system: "You are a precise visual analyst. Describe only what is actually visible."
+  caption: "What is shown in this image?"
+  compare: "Compare these images and list the key differences."
+  read_text: "Transcribe all text visible in this image, preserving the reading order."
+
+audio:
+  system: "You are a careful listener. Base every answer only on the audio provided."
+  transcribe: |
+    Transcribe the following speech segment in its original language. Follow these specific instructions for formatting the answer:
+    * Only output the transcription, with no newlines.
+    * When transcribing numbers, write the digits, i.e. write 1.7 and not one point seven, and write 3 instead of three.
+  translate: "Listen to the speech and translate it into {target_language}. Output only the translation, with no commentary."
+  describe: "Describe what you hear in this audio clip, including speakers, tone and any background sounds."

@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Local config overrides (deep-merged over configs/model.yaml)
+configs/local.yaml
+
+# Downloaded weights / media scratch
+.cache/
+outputs/
+*.wav
+*.mp3
+*.png
+*.jpg
+
+data/

@@ -1,0 +1,47 @@
+# Runtime configuration for google/gemma-4-E2B-it.
+# Everything tunable lives here — no constants are hard-coded in src/.
+# Override without editing this file by creating configs/local.yaml (gitignored)
+# or by pointing GEMMA_CONFIG at another YAML file; both are deep-merged on top.
+
+model:
+  id: google/gemma-4-E2B-it
+  revision: main
+  # auto | bfloat16 | float16 | float32
+  # auto -> bfloat16 on mps/cuda, float32 on cpu
+  dtype: auto
+  # auto | mps | cuda | cpu   (auto prefers mps > cuda > cpu)
+  device: auto
+  attn_implementation: eager
+  cache_dir: null          # null -> default HF cache (~/.cache/huggingface)
+  local_files_only: false  # true -> never hit the network, use cached weights only
+
+generation:
+  max_new_tokens: 512
+  do_sample: true
+  temperature: 1.0    # model-card recommended sampling settings
+  top_p: 0.95
+  top_k: 64
+  repetition_penalty: 1.0
+
+thinking:
+  # Built-in reasoning mode. Costs extra tokens; the reasoning is returned
+  # separately as GenerationResult.thinking, never mixed into .text.
+  enabled: false
+
+runtime:
+  seed: 42
+  log_level: INFO
+  warn_on_cpu: true    # loud warning when falling back to CPU (very slow)
+  mps_fallback: true   # sets PYTORCH_ENABLE_MPS_FALLBACK=1 for ops MPS lacks
+
+modalities:
+  image:
+    # Visual token budget per image: higher = more detail, more memory/latency.
+    # Valid range 70-1120; 280 is the checkpoint's own default.
+    visual_token_budget: 280
+    max_images_per_turn: 4
+  audio:
+    max_duration_s: 30       # hard model limit; do not raise above 30
+    target_sample_rate: 16000
+    # What to do when a clip is longer than max_duration_s: warn | trim | error
+    on_too_long: warn
